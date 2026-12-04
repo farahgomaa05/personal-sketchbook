@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <link rel="stylesheet" th:href="@{/style.css}">
+        <title>Personal Page</title>
+    </head>
+    <body>
+        <p>
+            <button id= "add-text">Add Text</button>
+            <label>
+                Add photos
+                <input id="add-photo" type="file" accept="image/*" multiple>
+            </label>
+        </p>
+
+        <main id="content" aria-label="Content"></main>
+        <p id="save-status" role="status">Ready</p>
+
+        <script th:src="@{/editor.js}" defer></script>
+    </body>
+</html>

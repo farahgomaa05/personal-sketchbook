@@ -1,0 +1,53 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 16px;
+    background-color: #090909;
+    background-image: radial-gradient(#333 0.6px, transparent 0.6px);
+    background-size: 4px 4px;
+    color: #ded8c9;
+    font-family: "Trebuchet MS", sans-serif;
+    cursor: crosshair;
+}
+
+main {
+    width: 100%;
+    min-height: 600px;
+    margin: 24px auto;
+    padding: 12px;
+    background: #171715;
+    border: 2px solid #ded8c9;
+    box-shadow: 6px 6px 0 #7c1717;
+}
+
+button,
+input[type="file"]::file-selector-button {
+    padding: 8px 12px;
+    color: #ded8c9;
+    background: #171715;
+    border: 1px solid #7c1717;
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover,
+input[type="file"]::file-selector-button:hover {
+    background: #7c1717;
+}
+
+input[type="file"] {
+    color: #ded8c9;
+    font: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: "Trebuchet MS", sans-serif;
+}
