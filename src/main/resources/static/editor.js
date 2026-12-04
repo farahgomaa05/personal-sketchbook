@@ -175,6 +175,7 @@ addPhotoButton.addEventListener('change', () => {
         img.alt= file.name;
         img.style.maxWidth = '320px';
         img.style.maxHeight = '360px';
+        img.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.1)';
         img.photo = file; // Store the photo data in the img element for saving
         makeMovable(img);
         saveContent(); // Save content after adding a photo
