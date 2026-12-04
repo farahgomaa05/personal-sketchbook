@@ -32,6 +32,7 @@ openPageDatabase()
                     item.alt = saved.alt || "";
                     item.style.maxWidth = '320px';
                     item.style.maxHeight = '360px';
+                    stylePhoto(item);
                     item.photo = saved.photo; // Store the photo data in the img element for saving
                 } else if (saved.type === 'text') {
                     item = document.createElement('p');
@@ -87,6 +88,14 @@ function saveContent() {
 canvas.style.position = 'relative';
 canvas.style.minHeight = '600px';
 document.getElementById('save-status').textContent = 'Editor connected';
+
+function stylePhoto(img) {
+    img.style.maxWidth = "320px";
+    img.style.maxHeight = "360px";
+    img.style.boxShadow = "0 4px 8px rgba(253, 250, 250, 0.64)";
+    img.style.borderRadius = "8px";
+    img.style.border = "1px solid #7c1717";
+}
 
 function makeMovable(item){
     const wrapper = document.createElement('div');
@@ -173,9 +182,9 @@ addPhotoButton.addEventListener('change', () => {
         const img = document.createElement('img');
         img.src = URL.createObjectURL(file);
         img.alt= file.name;
-        img.style.maxWidth = '320px';
-        img.style.maxHeight = '360px';
-        img.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.1)';
+        stylePhoto(img);
+
+        img.style.border = '1px solid #7c1717';
         img.photo = file; // Store the photo data in the img element for saving
         makeMovable(img);
         saveContent(); // Save content after adding a photo
