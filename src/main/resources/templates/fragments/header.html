@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <link rel="stylesheet" th:href="@{/style.css}">
+        <link rel="stylesheet" th:href="@{/style_header.css}">
+        <title>Page header</title>
+    </head>
+
+    <script th:src="@{/vendor/aurora.js}"></script>
+    <script th:src="@{/vendor/flac.js}"></script>
+
+    <body>
+        <header class="site-header">
+            <!-- Source - https://stackoverflow.com/a/41337874
+            # Posted by DavidDomain, modified by community. See post 'Timeline' for change history
+            # Retrieved 2026-12-05, License - CC BY-SA 3.0-->
+
+            <button id="play">Play</button>
+            <button id="pause">Pause</button>
+
+        </header>
+    </body>
+</html>
+
+<script>
+    // Source - https://stackoverflow.com/a/41337874
+    // Posted by DavidDomain, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-05, License - CC BY-SA 3.0
+
+    var playBtn = document.getElementById('play');
+    var pauseBtn = document.getElementById('pause');
+    var player = AV.Player.fromURL('/music/13 blade bird.flac');
+
+    playBtn.addEventListener('click', function() {
+        player.play()
+    })
+
+    pauseBtn.addEventListener('click', function() {
+        player.pause()
+    })
+
+</script>
