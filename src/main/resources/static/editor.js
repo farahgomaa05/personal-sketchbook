@@ -100,21 +100,22 @@ function stylePhoto(img) {
 function makeMovable(item){
     const wrapper = document.createElement('div');
     wrapper.photo = item.photo || null; // Store the photo data in the wrapper for saving
-    const handle = document.createElement('div');
+    const handle = document.createElement('button');
     const offset = canvas.children.length * 30 + 10; // Offset each new item by 30px to avoid overlap
     wrapper.style.position = 'absolute';
     wrapper.style.top = `${offset}px`;
     wrapper.style.left = `${offset}px`;
-
     handle.type = 'button';
-    handle.textContent = 'Move';
-    handle.style.border = '1px solid #7c1717';
-    handle.style.borderRadius = '4px';
-    handle.style.cursor = 'move';
-    handle.style.padding = '2px 5px';
-    handle.style.marginBottom = '5px';
-    handle.style.display = 'inline-block';
-    handle.style.userSelect = 'none'; // Prevent text selection while dragging
+
+    const handleImage = document.createElement('img');
+    //widened by keenicon from Noun Project (CC BY 3.0)
+    handleImage.src = '/images/move.png';
+    handleImage.style.width = '28px';
+    handleImage.style.height = '28px';
+    handleImage.style.display = 'inline-block';
+    handleImage.style.objectFit = 'contain';
+
+    handle.appendChild(handleImage);
 
     const deleteButton = document.createElement('button');
     deleteButton.type = 'button';
